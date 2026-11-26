@@ -43,7 +43,7 @@ const DogCard = ({ dog }) => {
         }
         subheader={details}
         action={
-          <IconButton component={Link} to={`/pet/${dog.id}`} aria-label="Részletek">
+          <IconButton component={Link} to={`/dog/${dog.id}`} aria-label="Részletek">
             <ChevronRightIcon />
           </IconButton>
         }
