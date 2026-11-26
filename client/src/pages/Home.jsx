@@ -1,5 +1,3 @@
-import { Box, Container, Stack, Typography } from "@mui/material";
-
 import Wave from "../components/Wave";
 import HeroMap from "../components/Home/HeroMap";
 import Mission from "../components/Home/Mission";

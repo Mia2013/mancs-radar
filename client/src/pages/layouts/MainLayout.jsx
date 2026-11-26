@@ -9,7 +9,7 @@ const MainLayout = () => {
       <Navigation />
       <Box
         component="main"
-        sx={{ flexGrow: 1, display: "flex", flexDirection: "column" }}
+        sx={{ flexGrow: 1, minHeight: 0, display: "flex", flexDirection: "column" }}
       >
         <Outlet />
       </Box>

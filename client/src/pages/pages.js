@@ -2,7 +2,7 @@ import { ALL_ROLES, ROLES } from "../constants/constants.js";
 import Home from "./Home";
 import MapPage from "./MapPage";
 import Report from "./Report";
-import PetDetails from "./PetDetails";
+import DogDetails from "./DogDetails.jsx";
 import Login from "./Login";
 import Register from "./Register";
 import Profile from "./Profile";
@@ -24,6 +24,7 @@ export const allPages = [
         component: MapPage,
         showInNavbar: true,
         roles: ALL_ROLES,
+        fullScreen: true,
     },
     {
         id: "report",
@@ -31,14 +32,6 @@ export const allPages = [
         path: "/report",
         component: Report,
         showInNavbar: true,
-        roles: ALL_ROLES,
-    },
-    {
-        id: "pet-details",
-        name: "Állat részletek",
-        path: "/pet/:petId",
-        component: PetDetails,
-        showInNavbar: false,
         roles: ALL_ROLES,
     },
     {
@@ -56,6 +49,14 @@ export const allPages = [
         component: Register,
         showInNavbar: true,
         roles: [ROLES.GUEST],
+    },
+    {
+        id: "dog",
+        name: "Adatlap",
+        path: "/dog/:dogId",
+        component: DogDetails,
+        showInNavbar: false,
+        roles: ALL_ROLES,
     },
     {
         id: "profile",

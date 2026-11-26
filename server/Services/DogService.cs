@@ -92,7 +92,7 @@ namespace mancs_radar_server.Services
                 }
                 else
                 {
-                    return ServiceResult.Fail(400, "Szükséges a cím vagy a koordináták!");
+                    return ServiceResult.Fail(400, "Szükséges a cím vagy a koordináták megadása!");
                 }
 
                 _context.Dogs.Add(dog);
