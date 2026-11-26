@@ -79,7 +79,7 @@ namespace mancs_radar_server.Migrations
                 column: "LastSeenAddressId",
                 principalTable: "Addresses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.SetNull);
+                onDelete: ReferentialAction.NoAction);
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Dogs_DogBreeds_BreedId",

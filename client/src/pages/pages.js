@@ -23,6 +23,7 @@ export const allPages = [
         path: "/map",
         component: Map,
         showInNavbar: true,
+        fullScreen: true,
         roles: ALL_ROLES,
     },
     {

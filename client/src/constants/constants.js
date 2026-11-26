@@ -41,3 +41,10 @@ export const DOG_COLORS = {
     Red: { label: "Vörös", color: "#B5532A" },
     Brindle: { label: "Csíkos", color: "repeating-linear-gradient(45deg, #5A3A1E 0 4px, #C99A5B 4px 8px)" },
 };
+
+export const BUDAPEST_CENTER = { latitude: 47.4979, longitude: 19.0402 };
+
+export const REPORT_TYPE_COLORS = {
+    Lost: "seeker",
+    Found: "primary",
+};

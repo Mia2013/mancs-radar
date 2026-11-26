@@ -1894,7 +1894,7 @@ namespace mancs_radar_server.Migrations
                     b.HasOne("mancs_radar_server.Models.Address", "LastSeenAddress")
                         .WithMany()
                         .HasForeignKey("LastSeenAddressId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.ClientSetNull);
 
                     b.HasOne("mancs_radar_server.Models.Shelter", "ReporterShelter")
                         .WithMany()

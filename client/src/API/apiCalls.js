@@ -12,6 +12,7 @@ export const endpoints = {
     updateUser: `${controllers.AUTH}/update`,
     getUser: `${controllers.AUTH}/getuser`,
     getBreeds: `${controllers.BREEDS}/getAll`,
+    getDogs: controllers.DOGS,
     createDogReport: `${controllers.DOGS}/createDogReport`,
 };
 
@@ -64,3 +65,13 @@ export const deleteData = async (endpoint, query) => {
 
 
 
+export const searchPlace = async (text) => {
+    try {
+        const result = await axios.get("https://nominatim.openstreetmap.org/search", {
+            params: { q: text, format: "json", limit: 1, countrycodes: "hu", "accept-language": "hu" },
+        });
+        return result.data[0] || null;
+    } catch (error) {
+        throw new Error(error.message);
+    }
+};
