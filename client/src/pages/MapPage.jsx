@@ -1,5 +1,5 @@
-const Map = () => {
+const MapPage = () => {
 	return <div>Térkép</div>;
 };
 
-export default Map;
+export default MapPage;

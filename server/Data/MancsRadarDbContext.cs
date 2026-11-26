@@ -85,7 +85,7 @@ namespace mancs_radar_server.Data
                 e.HasOne(d => d.LastSeenAddress)
                     .WithMany()
                     .HasForeignKey(d => d.LastSeenAddressId)
-                    .OnDelete(DeleteBehavior.SetNull);
+                    .OnDelete(DeleteBehavior.ClientSetNull);
 
                 e.HasOne(d => d.Breed)
                     .WithMany()

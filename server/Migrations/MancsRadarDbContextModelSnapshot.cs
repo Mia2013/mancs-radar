@@ -35,7 +35,7 @@ namespace mancs_radar_server.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("ShelterMembers");
+                    b.ToTable("ShelterMembers", (string)null);
                 });
 
             modelBuilder.Entity("User", b =>
@@ -64,7 +64,7 @@ namespace mancs_radar_server.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("mancs_radar_server.Models.Address", b =>
@@ -128,7 +128,7 @@ namespace mancs_radar_server.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Addresses");
+                    b.ToTable("Addresses", (string)null);
                 });
 
             modelBuilder.Entity("mancs_radar_server.Models.Dog", b =>
@@ -230,7 +230,7 @@ namespace mancs_radar_server.Migrations
 
                     b.HasIndex("ReportType", "Status");
 
-                    b.ToTable("Dogs", t =>
+                    b.ToTable("Dogs", null, t =>
                         {
                             t.HasCheckConstraint("CK_Dogs_Reporter", "([ReporterUserId] IS NOT NULL AND [ReporterShelterId] IS NULL) OR ([ReporterUserId] IS NULL AND [ReporterShelterId] IS NULL)");
                         });
@@ -263,7 +263,7 @@ namespace mancs_radar_server.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("DogBreeds");
+                    b.ToTable("DogBreeds", (string)null);
 
                     b.HasData(
                         new
@@ -1825,7 +1825,7 @@ namespace mancs_radar_server.Migrations
                         .IsUnique()
                         .HasFilter("[IsDefault] = 1");
 
-                    b.ToTable("DogPhotos");
+                    b.ToTable("DogPhotos", (string)null);
                 });
 
             modelBuilder.Entity("mancs_radar_server.Models.Shelter", b =>
@@ -1853,7 +1853,7 @@ namespace mancs_radar_server.Migrations
 
                     b.HasIndex("AddressId");
 
-                    b.ToTable("Shelters");
+                    b.ToTable("Shelters", (string)null);
                 });
 
             modelBuilder.Entity("ShelterMembers", b =>
@@ -1890,8 +1890,7 @@ namespace mancs_radar_server.Migrations
 
                     b.HasOne("mancs_radar_server.Models.Address", "LastSeenAddress")
                         .WithMany()
-                        .HasForeignKey("LastSeenAddressId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .HasForeignKey("LastSeenAddressId");
 
                     b.HasOne("mancs_radar_server.Models.Shelter", "ReporterShelter")
                         .WithMany()

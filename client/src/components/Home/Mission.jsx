@@ -64,7 +64,7 @@ const Mission = () => {
                   size="large"
                   startIcon={<SearchIcon />}
                   component={Link}
-                  to="/"
+                  to="/report"
                 >
                   Elveszett a kutyám
                 </Button>
@@ -74,7 +74,7 @@ const Mission = () => {
                   size="large"
                   startIcon={<PetsIcon />}
                   component={Link}
-                  to="/"
+                  to="/report"
                 >
                   Találtam egy kutyát
                 </Button>

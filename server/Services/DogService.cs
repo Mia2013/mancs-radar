@@ -60,9 +60,6 @@ namespace mancs_radar_server.Services
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(dto.ContactInfo) && userId == null)
-                    return ServiceResult.Fail(400, "Vendégbejelentéshez szükséges az elérhetőség!");
-
                 var dog = dto.ToEntity();
                 dog.Status = ReportStatus.Active;
                 dog.CreatedAt = DateTime.UtcNow;
@@ -95,7 +92,7 @@ namespace mancs_radar_server.Services
                 }
                 else
                 {
-                    return ServiceResult.Fail(400, "Szükséges a cím (AddressId) vagy a koordináták (Latitude/Longitude)!");
+                    return ServiceResult.Fail(400, "Szükséges a cím vagy a koordináták!");
                 }
 
                 _context.Dogs.Add(dog);

@@ -20,6 +20,17 @@ export const REPORT_TYPES = {
     Found: "Talált",
 };
 
+export const REPORT_TYPE_COLORS = {
+    Lost: "seeker",
+    Found: "primary",
+};
+
+export const PIN_IMAGES = {
+    Lost: "/pin-lost.svg",
+    Found: "/pin-found.svg",
+    Match: "/pin-match.svg",
+};
+
 export const DOG_SEXES = {
     Male: "Kan",
     Female: "Szuka",
@@ -40,4 +51,16 @@ export const DOG_COLORS = {
     Gold: { label: "Sárga", color: "#E3B04B" },
     Red: { label: "Vörös", color: "#B5532A" },
     Brindle: { label: "Csíkos", color: "repeating-linear-gradient(45deg, #5A3A1E 0 4px, #C99A5B 4px 8px)" },
+};
+
+
+export const GEOLOCATION_ERROR_MESSAGES = (error) => {
+  switch (error.code) {
+    case error.PERMISSION_DENIED:
+      return "A helymeghatározás le van tiltva. Bökj a térképre, vagy keress címre!";
+    case error.TIMEOUT:
+      return "A helymeghatározás túl sokáig tartott. Próbáld újra, vagy bökj a térképre!";
+    default:
+      return "Nem sikerült meghatározni a helyzeted. Bökj a térképre, vagy keress címre!";
+  }
 };

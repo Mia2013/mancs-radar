@@ -27,6 +27,7 @@ import "dayjs/locale/hu";
 
 import BudapestMap from "./BudapestMap";
 import MapPin from "./MapPin";
+import { PIN_IMAGES } from "../../constants/constants";
 
 const buzz = keyframes`
     0%, 100% { transform: translateX(0) rotate(0); }
@@ -46,6 +47,8 @@ const LINE = { begin: 2600, duration: 2400 };
 const DIM_AT = 2100;
 
 const ROLE_COLORS = { seeker: "seeker.main", finder: "primary.main" };
+
+const ROLE_PIN_IMAGES = { seeker: PIN_IMAGES.Lost, finder: PIN_IMAGES.Found };
 
 const MAIN = {
   seeker: { x: 430, y: 150, delay: 300 },
@@ -239,6 +242,7 @@ const HeroMap = () => {
                 size={36}
                 dimAt={DIM_AT}
                 color={ROLE_COLORS[pin.role]}
+                image={ROLE_PIN_IMAGES[pin.role]}
               />
             ))}
             {Object.entries(MAIN).map(([role, pin]) => (
@@ -246,7 +250,8 @@ const HeroMap = () => {
                 key={role}
                 {...pin}
                 size={48}
-                color={reached.match ? "success.main" : ROLE_COLORS[role]}
+                color={ROLE_COLORS[role]}
+                image={reached.match ? PIN_IMAGES.Match : ROLE_PIN_IMAGES[role]}
               />
             ))}
           </Box>

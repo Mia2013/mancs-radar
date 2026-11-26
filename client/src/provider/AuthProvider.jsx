@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { jwtDecode } from "jwt-decode";
 import { instance, postData, putData, endpoints } from "../API/apiCalls";
 import { ROLES } from "../constants/constants";
+import CustomAlert from "../components/CustomAlert";
 
 const AuthContext = createContext();
 
@@ -87,6 +88,7 @@ const AuthProvider = ({ children }) => {
             alert, setAlert
         }}>
             {children}
+            <CustomAlert alert={alert} setAlert={setAlert} />
         </AuthContext.Provider>
     );
 };

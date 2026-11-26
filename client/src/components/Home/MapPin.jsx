@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 
-const MapPin = ({ x, y, size, delay, dimAt, color }) => {
+const MapPin = ({ x, y, size, delay, dimAt, color, image }) => {
   return (
     <g transform={`translate(${x} ${y})`} opacity="1">
       {dimAt && (
@@ -12,7 +12,7 @@ const MapPin = ({ x, y, size, delay, dimAt, color }) => {
           fill="freeze"
         />
       )}
-      <Box component="g" sx={{ color, transition: "color .6s" }}>
+      <Box component="g" sx={{ color }}>
         <ellipse
           rx={size * 1.6}
           ry={size * 0.55}
@@ -56,22 +56,13 @@ const MapPin = ({ x, y, size, delay, dimAt, color }) => {
             begin={`${delay}ms`}
             fill="freeze"
           />
-          <g transform={`scale(${size / 40}) translate(-20 -51)`}>
-            <path
-              d="M20 51 C20 51 2.5 32 2.5 19.5 A17.5 17.5 0 0 1 37.5 19.5 C37.5 32 20 51 20 51 Z"
-              fill="currentColor"
-              stroke="#151515"
-              strokeWidth="1.5"
-            />
-            <circle cx="20" cy="19.5" r="12" fill="#151515" />
-            <g fill="currentColor">
-              <ellipse cx="20" cy="23.2" rx="5" ry="4.2" />
-              <circle cx="13.6" cy="17.4" r="2.3" />
-              <circle cx="17.6" cy="13.2" r="2.3" />
-              <circle cx="22.4" cy="13.2" r="2.3" />
-              <circle cx="26.4" cy="17.4" r="2.3" />
-            </g>
-          </g>
+          <image
+            href={image}
+            x={-size / 2}
+            y={(-size * 51) / 40}
+            width={size}
+            height={(size * 53) / 40}
+          />
         </g>
       </Box>
     </g>
