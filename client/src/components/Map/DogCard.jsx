@@ -1,7 +1,6 @@
 import { Link } from "react-router";
-import { Avatar, Card, CardHeader, Chip, IconButton, Stack, Typography } from "@mui/material";
+import { Card, CardHeader, Chip, IconButton, Stack, Typography } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import PhotoCameraOutlinedIcon from "@mui/icons-material/PhotoCameraOutlined";
 
 import { DOG_SIZES, REPORT_TYPE_COLORS, REPORT_TYPES } from "../../constants/constants";
 import dayjs from "../../utils/dayjs";
@@ -15,22 +14,9 @@ const DogCard = ({ dog }) => {
   return (
     <Card
       elevation={12}
-      sx={{
-        position: "absolute",
-        zIndex: 2,
-        bottom: { xs: 56, md: 64 },
-        left: { xs: 12, md: "50%" },
-        right: { xs: 12, md: "auto" },
-        transform: { md: "translateX(-50%)" },
-        width: { md: 400 },
-      }}
+      sx={{ width: 320 }}
     >
       <CardHeader
-        avatar={
-          <Avatar variant="rounded" sx={{ width: 64, height: 64 }}>
-            <PhotoCameraOutlinedIcon />
-          </Avatar>
-        }
         title={
           <Stack spacing={0.5} sx={{ alignItems: "flex-start" }}>
             <Chip

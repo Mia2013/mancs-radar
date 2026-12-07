@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { Button, Stack, TextField, Typography } from "@mui/material";
+import { useEffect, useRef, useState } from "react";
+import { Button, Stack, TextField } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 
 import { useAuth } from "../provider/AuthProvider";
@@ -16,10 +16,17 @@ const LocationPicker = ({ value, onChange, error, reportType }) => {
   const [searchText, setSearchText] = useState("");
   const [isSearching, setIsSearching] = useState(false);
 
+  useEffect(() => {
+    if (!value) setSearchText("");
+  }, [value]);
+
   const placePin = (latitude, longitude) => {
     onChange({ latitude, longitude });
     reverseGeocode(latitude, longitude)
-      .then((address) => onChange({ latitude, longitude, ...address }))
+      .then((address) => {
+        onChange({ latitude, longitude, ...address });
+        setSearchText(address.label ?? "");
+      })
       .catch(() => {});
   };
 
@@ -34,7 +41,8 @@ const LocationPicker = ({ value, onChange, error, reportType }) => {
           return;
         }
         onChange(location);
-        mapRef.current.flyTo([location.latitude, location.longitude], SEARCH_RESULT_ZOOM);
+        setSearchText(location.label);
+        mapRef.current.flyTo({ center: [location.longitude, location.latitude], zoom: SEARCH_RESULT_ZOOM });
       })
       .catch((e) => setAlert({ message: e.message || "Hiba a címkeresés során!", severity: "error" }))
       .finally(() => setIsSearching(false));
@@ -49,7 +57,7 @@ const LocationPicker = ({ value, onChange, error, reportType }) => {
 
   return (
     <Stack spacing={1.5}>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ alignItems: { sm: "flex-start" } }}>
         <TextField
           fullWidth
           size="small"
@@ -58,6 +66,7 @@ const LocationPicker = ({ value, onChange, error, reportType }) => {
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
           onKeyDown={handleSearchKeyDown}
+          helperText={value ? null : "Bökj a térképre, keress címre, vagy használd a saját helyzeted gombot!"}
         />
         <Button
           type="button"
@@ -80,9 +89,6 @@ const LocationPicker = ({ value, onChange, error, reportType }) => {
         error={!!error}
       />
 
-      <Typography variant="body2" sx={{ color: "text.secondary" }}>
-        {value?.label ?? "Bökj a térképre, keress címre, vagy használd a saját helyzeted gombot!"}
-      </Typography>
       {error && <ValidationCaption message={error} />}
     </Stack>
   );

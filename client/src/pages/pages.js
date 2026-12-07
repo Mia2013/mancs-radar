@@ -1,6 +1,6 @@
 import { ALL_ROLES, ROLES } from "../constants/constants.js";
 import Home from "./Home";
-import MapPage from "./MapPage";
+import Map from "./Map";
 import Report from "./Report";
 import DogDetails from "./DogDetails.jsx";
 import Login from "./Login";
@@ -21,7 +21,7 @@ export const allPages = [
         id: "map",
         name: "Térkép",
         path: "/map",
-        component: MapPage,
+        component: Map,
         showInNavbar: true,
         roles: ALL_ROLES,
         fullScreen: true,

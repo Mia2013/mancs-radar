@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Box, Chip, Stack } from "@mui/material";
+import { Link } from "react-router";
+import { Box, Button, Chip, Stack } from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
 import CircleIcon from "@mui/icons-material/Circle";
 
 import { endpoints, getData, searchPlace } from "../API/apiCalls";
@@ -9,7 +11,6 @@ import dayjs from "../utils/dayjs";
 import DogMap from "../components/Map/DogMap";
 import MapTopBar from "../components/Map/MapTopBar";
 import FilterPanel from "../components/Map/FilterPanel";
-import DogCard from "../components/Map/DogCard";
 
 const initialFilters = {
   type: "",
@@ -112,6 +113,8 @@ const Map = () => {
         overflow: "hidden",
         bgcolor: "background.default",
         color: "text.primary",
+        "& .maplibregl-popup-content": { p: 0, background: "none", boxShadow: "none" },
+        "& .maplibregl-popup-tip": { display: "none" },
       }}
     >
       <DogMap
@@ -141,9 +144,7 @@ const Map = () => {
         onClear={handleClearFilters}
       />
 
-      {selectedDog && <DogCard dog={selectedDog} />}
-
-      <Stack direction="row" spacing={1} sx={{ position: "absolute", zIndex: 2, left: 12, bottom: 12 }}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ position: "absolute", zIndex: 2, left: 12, bottom: 12, maxWidth: "calc(100% - 72px)", flexWrap: "wrap", alignItems: "center" }}>
         {Object.entries(REPORT_TYPES).map(([key, label]) => (
           <Chip
             key={key}
@@ -154,6 +155,9 @@ const Map = () => {
           />
         ))}
         <Chip size="small" label={`${shownDogs.length} találat`} sx={{ bgcolor: "background.paper" }} />
+        <Button variant="contained" size="small" startIcon={<AddIcon />} component={Link} to="/report">
+          Új bejelentés
+        </Button>
       </Stack>
     </Box>
   );

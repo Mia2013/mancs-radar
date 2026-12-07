@@ -89,6 +89,23 @@ namespace mancs_radar_server.Services
                     dog.LastSeenLocation = GeoHelper.CreatePoint(dto.Latitude.Value, dto.Longitude.Value);
                     dog.City = dto.City;
                     dog.District = dto.District;
+
+                    if (!string.IsNullOrWhiteSpace(dto.City) && !string.IsNullOrWhiteSpace(dto.Street))
+                    {
+                        var street = dto.Street.Trim();
+                        var lastSpace = street.LastIndexOf(' ');
+                        dog.LastSeenAddress = new Address
+                        {
+                            PostalCode = dto.PostalCode ?? string.Empty,
+                            City = dto.City,
+                            District = dto.District,
+                            StreetName = lastSpace > 0 ? street[..lastSpace] : street,
+                            StreetType = lastSpace > 0 ? street[(lastSpace + 1)..] : string.Empty,
+                            HouseNumber = dto.HouseNumber ?? string.Empty,
+                            Location = dog.LastSeenLocation,
+                            Label = $"{dto.PostalCode} {dto.City}, {dto.Street} {dto.HouseNumber}".Trim()
+                        };
+                    }
                 }
                 else
                 {

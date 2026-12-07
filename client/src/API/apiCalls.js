@@ -13,7 +13,7 @@ export const endpoints = {
     getUser: `${controllers.AUTH}/getuser`,
     getBreeds: `${controllers.BREEDS}/getAll`,
     getDogs: controllers.DOGS,
-    createDogReport: `${controllers.DOGS}/createDogReport`,
+    createDogReport: controllers.DOGS,
 };
 
 export const instance = axios.create({

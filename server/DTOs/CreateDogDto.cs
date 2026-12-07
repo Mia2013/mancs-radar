@@ -20,6 +20,9 @@ namespace mancs_radar_server.DTOs
         public int? AddressId { get; set; }
         public string? City { get; set; }
         public string? District { get; set; }
+        public string? PostalCode { get; set; }
+        public string? Street { get; set; }
+        public string? HouseNumber { get; set; }
 
         public DateTime LastSeenAt { get; set; }
 

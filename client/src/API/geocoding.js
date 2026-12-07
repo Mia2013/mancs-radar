@@ -28,6 +28,9 @@ const toLocation = (result) => {
         city,
         district,
         label,
+        postalCode: address.postcode ?? null,
+        street: address.road ?? null,
+        houseNumber: address.house_number ?? null,
     };
 };
 
@@ -47,8 +50,8 @@ export const reverseGeocode = async (latitude, longitude) => {
         zoom: "18",
     });
     if (result.error) {
-        return { city: null, district: null, label: null };
+        return { city: null, district: null, label: null, postalCode: null, street: null, houseNumber: null };
     }
-    const { city, district, label } = toLocation(result);
-    return { city, district, label };
+    const { city, district, label, postalCode, street, houseNumber } = toLocation(result);
+    return { city, district, label, postalCode, street, houseNumber };
 };
