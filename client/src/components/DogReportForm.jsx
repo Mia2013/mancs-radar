@@ -152,6 +152,9 @@ const DogReportForm = () => {
     postData(endpoints.createDogReport, formData)
       .then((result) => {
         if (result.data?.editPinCode) {
+          const savedPins = JSON.parse(localStorage.getItem("mancsradar_editPins") || "{}");
+          savedPins[result.data.id] = result.data.editPinCode;
+          localStorage.setItem("mancsradar_editPins", JSON.stringify(savedPins));
           setPinCode(result.data.editPinCode);
         } else {
           setAlert({ message: "Sikeres bejelentés!", severity: "success" });
