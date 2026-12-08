@@ -7,7 +7,6 @@ import CircleIcon from "@mui/icons-material/Circle";
 import { endpoints, getData, searchPlace } from "../API/apiCalls";
 import { useAuth } from "../provider/AuthProvider";
 import { REPORT_TYPE_COLORS, REPORT_TYPES } from "../constants/constants";
-import dayjs from "../utils/dayjs";
 import DogMap from "../components/Map/DogMap";
 import MapTopBar from "../components/Map/MapTopBar";
 import FilterPanel from "../components/Map/FilterPanel";
@@ -17,7 +16,7 @@ const initialFilters = {
   sizes: [],
   breedId: null,
   colors: [],
-  sex: "",
+  sexes: [],
   days: 30,
   name: "",
   chipNumber: "",
@@ -35,7 +34,7 @@ const Map = () => {
   const [bounds, setBounds] = useState(null);
   const mapRef = useRef(null);
 
-  const activeCount = [filters.sizes.length, filters.breedId, filters.colors.length, filters.sex, filters.days, filters.name, filters.chipNumber]
+  const activeCount = [filters.sizes.length, filters.breedId, filters.colors.length, filters.sexes.length, filters.days !== "", filters.name, filters.chipNumber]
     .filter(Boolean).length;
 
   useEffect(() => {
@@ -45,27 +44,19 @@ const Map = () => {
       status: "Active",
       reportType: filters.type || undefined,
       breedId: filters.breedId || undefined,
+      sizes: filters.sizes,
+      colors: filters.colors,
+      sexes: filters.sexes,
+      days: filters.days === "" ? undefined : filters.days,
+      name: filters.name || undefined,
+      chipNumber: filters.chipNumber || undefined,
       ...bounds,
     };
 
     getData(endpoints.getDogs, query)
       .then((result) => setDogs(result.data))
       .catch((error) => setAlert({ message: error.message, severity: "error" }));
-  }, [filters.type, filters.breedId, bounds, setAlert]);
-
-  const isShown = (dog) => {
-    if (dog.latitude == null || dog.longitude == null) return false;
-    if (filters.sizes.length > 0 && !filters.sizes.includes(dog.size)) return false;
-    if (filters.colors.length > 0 && !filters.colors.some((color) => dog.color.includes(color))) return false;
-    if (filters.sex && dog.sex !== filters.sex) return false;
-    if (filters.days && dayjs(dog.lastSeenAt).isBefore(dayjs().startOf("day").subtract(Number(filters.days), "day")))
-      return false;
-    if (filters.name && !(dog.name || "").toLowerCase().includes(filters.name.toLowerCase())) return false;
-    if (filters.chipNumber && !(dog.chipNumber || "").includes(filters.chipNumber)) return false;
-    return true;
-  };
-
-  const shownDogs = dogs.filter(isShown);
+  }, [filters, bounds, setAlert]);
 
   const handleFilterChange = (name, value) => setFilters({ ...filters, [name]: value });
 
@@ -114,7 +105,7 @@ const Map = () => {
     >
       <DogMap
         mapRef={mapRef}
-        dogs={shownDogs}
+        dogs={dogs}
         mapStyle={mapStyle}
         selectedDog={selectedDog}
         onDogClick={setSelectedDog}
@@ -149,7 +140,7 @@ const Map = () => {
             sx={{ bgcolor: "background.paper", "& .MuiChip-icon": { color: `${REPORT_TYPE_COLORS[key]}.main` } }}
           />
         ))}
-        <Chip size="small" label={`${shownDogs.length} találat`} sx={{ bgcolor: "background.paper" }} />
+        <Chip size="small" label={`${dogs.length} találat`} sx={{ bgcolor: "background.paper" }} />
         <Button variant="contained" size="small" startIcon={<AddIcon />} component={Link} to="/report">
           Új bejelentés
         </Button>

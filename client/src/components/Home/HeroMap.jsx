@@ -51,18 +51,18 @@ const ROLE_COLORS = { seeker: "seeker.main", finder: "primary.main" };
 const ROLE_PIN_IMAGES = { seeker: PIN_IMAGES.Lost, finder: PIN_IMAGES.Found };
 
 const MAIN = {
-  seeker: { x: 430, y: 150, delay: 300 },
-  finder: { x: 740, y: 520, delay: 1100 },
+  seeker: { x: 430, y: 150 },
+  finder: { x: 740, y: 520 },
 };
 
 const DECOR_PINS = [
-  { x: 753, y: 176, role: "finder", delay: 600 },
-  { x: 960, y: 190, role: "seeker", delay: 700 },
-  { x: 636, y: 280, role: "seeker", delay: 900 },
-  { x: 190, y: 420, role: "seeker", delay: 1000 },
-  { x: 448, y: 446, role: "finder", delay: 1300 },
-  { x: 300, y: 560, role: "finder", delay: 1400 },
-  { x: 767, y: 610, role: "seeker", delay: 1500 },
+  { x: 753, y: 176, role: "finder" },
+  { x: 960, y: 190, role: "seeker" },
+  { x: 636, y: 280, role: "seeker" },
+  { x: 190, y: 420, role: "seeker" },
+  { x: 448, y: 446, role: "finder" },
+  { x: 300, y: 560, role: "finder" },
+  { x: 767, y: 610, role: "seeker" },
 ];
 
 const PINGS = [
@@ -238,7 +238,8 @@ const HeroMap = () => {
             {DECOR_PINS.map((pin) => (
               <MapPin
                 key={`${pin.x}-${pin.y}`}
-                {...pin}
+                x={pin.x}
+                y={pin.y}
                 size={36}
                 dimAt={DIM_AT}
                 color={ROLE_COLORS[pin.role]}
@@ -248,7 +249,8 @@ const HeroMap = () => {
             {Object.entries(MAIN).map(([role, pin]) => (
               <MapPin
                 key={role}
-                {...pin}
+                x={pin.x}
+                y={pin.y}
                 size={48}
                 color={ROLE_COLORS[role]}
                 image={reached.match ? PIN_IMAGES.Match : ROLE_PIN_IMAGES[role]}

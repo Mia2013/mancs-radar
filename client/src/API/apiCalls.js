@@ -25,7 +25,7 @@ export const instance = axios.create({
 
 export const getData = async (endpoint, query = {}) => {
     try {
-        const result = await instance.get(`/${endpoint}`, { params: query });
+        const result = await instance.get(`/${endpoint}`, { params: query, paramsSerializer: { indexes: null } });
         return result.data;
     } catch (error) {
         const errorMessage = error.response?.data?.message || error.message;

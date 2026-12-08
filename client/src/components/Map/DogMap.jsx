@@ -1,8 +1,6 @@
 import "../../utils/maplibre";
 import MapGL, { GeolocateControl, Marker, NavigationControl, Popup } from "react-map-gl/maplibre";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { Box } from "@mui/material";
-
 import MapPin from "../Home/MapPin";
 import DogCard from "./DogCard";
 import { BUDAPEST_CENTER, PIN_IMAGES, REPORT_TYPE_COLORS } from "../../constants/constants";
@@ -25,14 +23,7 @@ const DogPin = ({ dog, selected }) => {
       style={{ display: "block", overflow: "visible", cursor: "pointer" }}
     >
       <title>{dog.name || "Ismeretlen kutya"}</title>
-      {selected && (
-        <Box component="g" sx={{ color }}>
-          <ellipse cx={0} cy={0} rx={size * 0.5} ry={size * 0.18} fill="none" stroke="currentColor" strokeWidth="3">
-            <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite" />
-          </ellipse>
-        </Box>
-      )}
-      <MapPin x={0} y={0} size={size} delay={0} color={color} image={PIN_IMAGES[dog.reportType]} />
+      <MapPin x={0} y={0} size={size} color={color} image={PIN_IMAGES[dog.reportType]} selected={selected} />
     </svg>
   );
 };

@@ -16,7 +16,7 @@ namespace mancs_radar_server.Services
             _context = context;
         }
 
-        public async Task<ServiceResult> GetAllAsync(double? north, double? south, double? east, double? west, ReportType? reportType, ReportStatus? status, DogSize? size, int? breedId)
+        public async Task<ServiceResult> GetAllAsync(double? north, double? south, double? east, double? west, ReportType? reportType, ReportStatus? status, int? breedId, List<DogSize>? sizes, List<string>? colors, List<DogSex>? sexes, int? days, string? name, string? chipNumber)
         {
             try
             {
@@ -30,11 +30,29 @@ namespace mancs_radar_server.Services
                 if (status.HasValue)
                     query = query.Where(d => d.Status == status.Value);
 
-                if (size.HasValue)
-                    query = query.Where(d => d.Size == size.Value);
-
                 if (breedId.HasValue)
                     query = query.Where(d => d.BreedId == breedId.Value);
+
+                if (sizes != null && sizes.Count > 0)
+                    query = query.Where(d => sizes.Contains(d.Size));
+
+                if (colors != null && colors.Count > 0)
+                    query = query.Where(d => d.Color.Any(c => colors.Contains(c)));
+
+                if (sexes != null && sexes.Count > 0)
+                    query = query.Where(d => sexes.Contains(d.Sex));
+
+                if (days.HasValue)
+                {
+                    var from = DateTime.UtcNow.Date.AddDays(-days.Value);
+                    query = query.Where(d => d.LastSeenAt >= from);
+                }
+
+                if (!string.IsNullOrWhiteSpace(name))
+                    query = query.Where(d => d.Name != null && d.Name.Contains(name));
+
+                if (!string.IsNullOrWhiteSpace(chipNumber))
+                    query = query.Where(d => d.ChipNumber != null && d.ChipNumber.Contains(chipNumber));
 
                 if (north.HasValue && south.HasValue && east.HasValue && west.HasValue)
                 {

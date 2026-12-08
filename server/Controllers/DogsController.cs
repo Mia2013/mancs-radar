@@ -27,10 +27,15 @@ namespace mancs_radar_server.Controllers
             [FromQuery] double? west,
             [FromQuery] ReportType? reportType,
             [FromQuery] ReportStatus? status,
-            [FromQuery] DogSize? size,
-            [FromQuery] int? breedId)
+            [FromQuery] int? breedId,
+            [FromQuery] List<DogSize>? sizes,
+            [FromQuery] List<string>? colors,
+            [FromQuery] List<DogSex>? sexes,
+            [FromQuery] int? days,
+            [FromQuery] string? name,
+            [FromQuery] string? chipNumber)
         {
-            var result = await _dogService.GetAllAsync(north, south, east, west, reportType, status, size, breedId);
+            var result = await _dogService.GetAllAsync(north, south, east, west, reportType, status, breedId, sizes, colors, sexes, days, name, chipNumber);
             return Ok(result);
         }
 

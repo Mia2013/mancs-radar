@@ -55,7 +55,12 @@ const FilterPanel = ({ open, onClose, filters, onChange, onClear }) => {
     onChange("colors", colors);
   };
 
-  const handleSexClick = (sex) => onChange("sex", filters.sex === sex ? "" : sex);
+  const handleSexClick = (sex) => {
+    const sexes = filters.sexes.includes(sex)
+      ? filters.sexes.filter((item) => item !== sex)
+      : [...filters.sexes, sex];
+    onChange("sexes", sexes);
+  };
 
   if (!open) return null;
 
@@ -68,9 +73,9 @@ const FilterPanel = ({ open, onClose, filters, onChange, onClear }) => {
         top: { xs: 0, md: 88 },
         bottom: { xs: 0, md: "auto" },
         left: { xs: 0, md: 16 },
-        width: { xs: "100%", md: 320 },
+        width: { xs: "100%", md: 330 },
         maxHeight: { md: "calc(100% - 152px)" },
-         overflowY: "auto",
+        overflowY: "auto",
       }}
     >
       <Stack spacing={2.5} sx={{ p: 2.5 }}>
@@ -162,29 +167,28 @@ const FilterPanel = ({ open, onClose, filters, onChange, onClear }) => {
           ))}
         </FilterSection>
 
-        <FilterSection title="Nem">
+        <FilterSection title="Ivar">
           <Chip
             label={DOG_SEXES.Male}
-            icon={filters.sex === "Male" && <CheckIcon /> }
-            color={filters.sex === "Male" ? "primary" : "default"}
-            variant={filters.sex === "Male" ? "filled" : "outlined"}
+            icon={filters.sexes.includes("Male") ? <CheckIcon /> : undefined}
+            color={filters.sexes.includes("Male") ? "primary" : "default"}
+            variant={filters.sexes.includes("Male") ? "filled" : "outlined"}
             onClick={() => handleSexClick("Male")}
           />
           <Chip
             label={DOG_SEXES.Female}
-            icon={filters.sex === "Female"  &&  <CheckIcon /> }
-            color={filters.sex === "Female" ? "primary" : "default"}
-            variant={filters.sex === "Female" ? "filled" : "outlined"}
+            icon={filters.sexes.includes("Female") ? <CheckIcon /> : undefined}
+            color={filters.sexes.includes("Female") ? "primary" : "default"}
+            variant={filters.sexes.includes("Female") ? "filled" : "outlined"}
             onClick={() => handleSexClick("Female")}
           />
           <Chip
             label={DOG_SEXES.Unknown}
-            icon={filters.sex === "Unknown"  &&  <CheckIcon /> }
-            color={filters.sex === "Unknown" ? "primary" : "default"}
-            variant={filters.sex === "Unknown" ? "filled" : "outlined"}
+            icon={filters.sexes.includes("Unknown") ? <CheckIcon /> : undefined}
+            color={filters.sexes.includes("Unknown") ? "primary" : "default"}
+            variant={filters.sexes.includes("Unknown") ? "filled" : "outlined"}
             onClick={() => handleSexClick("Unknown")}
           />
- 
         </FilterSection>
 
         <FilterSection title="Mikor látták utoljára">
