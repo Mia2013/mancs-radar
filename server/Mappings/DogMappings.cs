@@ -37,11 +37,11 @@ namespace mancs_radar_server.Mappings
             BreedType = dto.BreedType,
             BreedId = dto.BreedId,
             Sex = dto.Sex,
-            Size = dto.Size,
+            Size = dto.Size!.Value,
             Color = dto.Color,
             Description = dto.Description,
             ChipNumber = dto.ChipNumber,
-            ReportType = dto.ReportType,
+            ReportType = dto.ReportType!.Value,
             LastSeenAt = dto.LastSeenAt,
             ContactInfo = dto.ContactInfo
         };

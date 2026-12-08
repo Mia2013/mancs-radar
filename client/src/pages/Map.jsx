@@ -6,7 +6,7 @@ import CircleIcon from "@mui/icons-material/Circle";
 
 import { endpoints, getData, searchPlace } from "../API/apiCalls";
 import { useAuth } from "../provider/AuthProvider";
-import { BUDAPEST_CENTER, REPORT_TYPE_COLORS, REPORT_TYPES } from "../constants/constants";
+import { REPORT_TYPE_COLORS, REPORT_TYPES } from "../constants/constants";
 import dayjs from "../utils/dayjs";
 import DogMap from "../components/Map/DogMap";
 import MapTopBar from "../components/Map/MapTopBar";
@@ -19,7 +19,6 @@ const initialFilters = {
   colors: [],
   sex: "",
   days: 30,
-  radiusKm: 20,
   name: "",
   chipNumber: "",
 };
@@ -33,30 +32,26 @@ const Map = () => {
   const [selectedDog, setSelectedDog] = useState(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [mapStyle, setMapStyle] = useState(localStorage.getItem("mancsradar_mapStyle") || "light");
-  const [center, setCenter] = useState(BUDAPEST_CENTER);
+  const [bounds, setBounds] = useState(null);
   const mapRef = useRef(null);
 
-  const radiusCenter = filters.radiusKm ? center : null;
-  const activeCount = [filters.sizes.length, filters.breedId, filters.colors.length, filters.sex, filters.days, filters.radiusKm, filters.name, filters.chipNumber]
+  const activeCount = [filters.sizes.length, filters.breedId, filters.colors.length, filters.sex, filters.days, filters.name, filters.chipNumber]
     .filter(Boolean).length;
 
   useEffect(() => {
+    if (!bounds) return;
+
     const query = {
       status: "Active",
       reportType: filters.type || undefined,
       breedId: filters.breedId || undefined,
+      ...bounds,
     };
-
-    if (radiusCenter) {
-      query.latitude = radiusCenter.latitude;
-      query.longitude = radiusCenter.longitude;
-      query.radiusMeters = filters.radiusKm * 1000;
-    }
 
     getData(endpoints.getDogs, query)
       .then((result) => setDogs(result.data))
       .catch((error) => setAlert({ message: error.message, severity: "error" }));
-  }, [filters.type, filters.breedId, filters.radiusKm, radiusCenter, setAlert]);
+  }, [filters.type, filters.breedId, bounds, setAlert]);
 
   const isShown = (dog) => {
     if (dog.latitude == null || dog.longitude == null) return false;
@@ -123,7 +118,7 @@ const Map = () => {
         mapStyle={mapStyle}
         selectedDog={selectedDog}
         onDogClick={setSelectedDog}
-        onMoveEnd={setCenter}
+        onMoveEnd={setBounds}
       />
 
       <MapTopBar

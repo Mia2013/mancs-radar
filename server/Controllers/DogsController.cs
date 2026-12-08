@@ -21,15 +21,16 @@ namespace mancs_radar_server.Controllers
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> GetAll(
-            [FromQuery] double? latitude,
-            [FromQuery] double? longitude,
-            [FromQuery] double? radiusMeters,
+            [FromQuery] double? north,
+            [FromQuery] double? south,
+            [FromQuery] double? east,
+            [FromQuery] double? west,
             [FromQuery] ReportType? reportType,
             [FromQuery] ReportStatus? status,
             [FromQuery] DogSize? size,
             [FromQuery] int? breedId)
         {
-            var result = await _dogService.GetAllAsync(latitude, longitude, radiusMeters, reportType, status, size, breedId);
+            var result = await _dogService.GetAllAsync(north, south, east, west, reportType, status, size, breedId);
             return Ok(result);
         }
 

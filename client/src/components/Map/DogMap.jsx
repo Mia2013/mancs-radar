@@ -55,8 +55,13 @@ const DogMap = ({ mapRef, dogs, mapStyle, selectedDog, onDogClick, onMoveEnd }) 
   const selectedOffset = shownSelectedDog ? getOffset(shownSelectedDog) : [0, 0];
 
   const handleMoveEnd = (e) => {
-    const { lat, lng } = e.target.getCenter();
-    onMoveEnd({ latitude: lat, longitude: lng });
+    const bounds = e.target.getBounds();
+    onMoveEnd({
+      north: bounds.getNorth(),
+      south: bounds.getSouth(),
+      east: bounds.getEast(),
+      west: bounds.getWest(),
+    });
   };
 
   return (
@@ -66,6 +71,7 @@ const DogMap = ({ mapRef, dogs, mapStyle, selectedDog, onDogClick, onMoveEnd }) 
       mapStyle={mapStyles[mapStyle]}
       style={{ position: "absolute", inset: 0 }}
       onClick={() => onDogClick(null)}
+      onLoad={handleMoveEnd}
       onMoveEnd={handleMoveEnd}
     >
       <NavigationControl position="bottom-right" showCompass={false} />

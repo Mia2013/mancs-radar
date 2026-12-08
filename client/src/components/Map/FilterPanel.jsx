@@ -6,7 +6,6 @@ import {
   Chip,
   IconButton,
   Paper,
-  Slider,
   Stack,
   TextField,
   Tooltip,
@@ -238,19 +237,6 @@ const FilterPanel = ({ open, onClose, filters, onChange, onClear }) => {
             variant={filters.days === 365 ? "filled" : "outlined"}
             onClick={() => onChange("days", 365)}
           />
-        </FilterSection>
-
-        <FilterSection title={`Távolság a térkép közepétől: ${filters.radiusKm ? `${filters.radiusKm} km` : "bármennyi"}`}>
-          <Box sx={{ px: 1, width: "100%" }}>
-            <Slider
-              key={filters.radiusKm}
-              defaultValue={filters.radiusKm}
-              min={1}
-              max={300}
-              valueLabelDisplay="auto"
-              onChangeCommitted={(e, value) => onChange("radiusKm", value)}
-             />
-          </Box>
         </FilterSection>
 
         <FilterSection title="Név">

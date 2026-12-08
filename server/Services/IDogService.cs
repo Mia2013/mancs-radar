@@ -5,7 +5,7 @@ namespace mancs_radar_server.Services
 {
     public interface IDogService
     {
-        Task<ServiceResult> GetAllAsync(double? latitude, double? longitude, double? radiusMeters, ReportType? reportType, ReportStatus? status, DogSize? size, int? breedId);
+        Task<ServiceResult> GetAllAsync(double? north, double? south, double? east, double? west, ReportType? reportType, ReportStatus? status, DogSize? size, int? breedId);
         Task<ServiceResult> CreateAsync(CreateDogDto dto, int? userId);
     }
 }

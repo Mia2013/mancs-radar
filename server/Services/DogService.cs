@@ -16,7 +16,7 @@ namespace mancs_radar_server.Services
             _context = context;
         }
 
-        public async Task<ServiceResult> GetAllAsync(double? latitude, double? longitude, double? radiusMeters, ReportType? reportType, ReportStatus? status, DogSize? size, int? breedId)
+        public async Task<ServiceResult> GetAllAsync(double? north, double? south, double? east, double? west, ReportType? reportType, ReportStatus? status, DogSize? size, int? breedId)
         {
             try
             {
@@ -36,10 +36,11 @@ namespace mancs_radar_server.Services
                 if (breedId.HasValue)
                     query = query.Where(d => d.BreedId == breedId.Value);
 
-                if (latitude.HasValue && longitude.HasValue && radiusMeters.HasValue && radiusMeters > 0)
+                if (north.HasValue && south.HasValue && east.HasValue && west.HasValue)
                 {
-                    var centerPoint = GeoHelper.CreatePoint(latitude.Value, longitude.Value);
-                    query = query.Where(d => d.LastSeenLocation != null && d.LastSeenLocation.Distance(centerPoint) <= radiusMeters.Value);
+                    query = query.Where(d => d.LastSeenLocation != null
+                        && d.LastSeenLocation.Y >= south.Value && d.LastSeenLocation.Y <= north.Value
+                        && d.LastSeenLocation.X >= west.Value && d.LastSeenLocation.X <= east.Value);
                 }
 
                 var dogs = await query
