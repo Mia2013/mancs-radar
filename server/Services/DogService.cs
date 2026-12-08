@@ -77,7 +77,9 @@ namespace mancs_radar_server.Services
                 {
                     var address = await _context.Addresses.FindAsync(dto.AddressId.Value);
                     if (address == null)
+                    {
                         return ServiceResult.Fail(404, "A megadott cím nem található!");
+                    }
 
                     dog.LastSeenAddressId = address.Id;
                     dog.LastSeenLocation = address.Location;

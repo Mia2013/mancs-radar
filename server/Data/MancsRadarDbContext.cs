@@ -94,7 +94,7 @@ namespace mancs_radar_server.Data
 
                 e.ToTable(t => t.HasCheckConstraint(
                     "CK_Dogs_Reporter",
-                    "([ReporterUserId] IS NOT NULL AND [ReporterShelterId] IS NULL) OR ([ReporterUserId] IS NULL AND [ReporterShelterId] IS NULL)"));
+                    "[ReporterUserId] IS NULL OR [ReporterShelterId] IS NULL"));
             });
 
             modelBuilder.Entity<DogPhoto>(e =>

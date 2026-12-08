@@ -35,36 +35,7 @@ namespace mancs_radar_server.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("ShelterMembers", (string)null);
-                });
-
-            modelBuilder.Entity("User", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PhoneNumber")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Role")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("ShelterMembers");
                 });
 
             modelBuilder.Entity("mancs_radar_server.Models.Address", b =>
@@ -128,7 +99,7 @@ namespace mancs_radar_server.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Addresses", (string)null);
+                    b.ToTable("Addresses");
                 });
 
             modelBuilder.Entity("mancs_radar_server.Models.Dog", b =>
@@ -230,9 +201,9 @@ namespace mancs_radar_server.Migrations
 
                     b.HasIndex("ReportType", "Status");
 
-                    b.ToTable("Dogs", null, t =>
+                    b.ToTable("Dogs", t =>
                         {
-                            t.HasCheckConstraint("CK_Dogs_Reporter", "([ReporterUserId] IS NOT NULL AND [ReporterShelterId] IS NULL) OR ([ReporterUserId] IS NULL AND [ReporterShelterId] IS NULL)");
+                            t.HasCheckConstraint("CK_Dogs_Reporter", "[ReporterUserId] IS NULL OR [ReporterShelterId] IS NULL");
                         });
                 });
 
@@ -263,7 +234,7 @@ namespace mancs_radar_server.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("DogBreeds", (string)null);
+                    b.ToTable("DogBreeds");
 
                     b.HasData(
                         new
@@ -1825,7 +1796,7 @@ namespace mancs_radar_server.Migrations
                         .IsUnique()
                         .HasFilter("[IsDefault] = 1");
 
-                    b.ToTable("DogPhotos", (string)null);
+                    b.ToTable("DogPhotos");
                 });
 
             modelBuilder.Entity("mancs_radar_server.Models.Shelter", b =>
@@ -1853,7 +1824,36 @@ namespace mancs_radar_server.Migrations
 
                     b.HasIndex("AddressId");
 
-                    b.ToTable("Shelters", (string)null);
+                    b.ToTable("Shelters");
+                });
+
+            modelBuilder.Entity("mancs_radar_server.Models.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("ShelterMembers", b =>
@@ -1864,7 +1864,7 @@ namespace mancs_radar_server.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("User", null)
+                    b.HasOne("mancs_radar_server.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1873,7 +1873,7 @@ namespace mancs_radar_server.Migrations
 
             modelBuilder.Entity("mancs_radar_server.Models.Address", b =>
                 {
-                    b.HasOne("User", "User")
+                    b.HasOne("mancs_radar_server.Models.User", "User")
                         .WithMany("Addresses")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -1890,15 +1890,14 @@ namespace mancs_radar_server.Migrations
 
                     b.HasOne("mancs_radar_server.Models.Address", "LastSeenAddress")
                         .WithMany()
-                        .HasForeignKey("LastSeenAddressId")
-                        .OnDelete(DeleteBehavior.ClientSetNull);
+                        .HasForeignKey("LastSeenAddressId");
 
                     b.HasOne("mancs_radar_server.Models.Shelter", "ReporterShelter")
                         .WithMany()
                         .HasForeignKey("ReporterShelterId")
                         .OnDelete(DeleteBehavior.Cascade);
 
-                    b.HasOne("User", "ReporterUser")
+                    b.HasOne("mancs_radar_server.Models.User", "ReporterUser")
                         .WithMany()
                         .HasForeignKey("ReporterUserId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -1934,14 +1933,14 @@ namespace mancs_radar_server.Migrations
                     b.Navigation("Address");
                 });
 
-            modelBuilder.Entity("User", b =>
-                {
-                    b.Navigation("Addresses");
-                });
-
             modelBuilder.Entity("mancs_radar_server.Models.Dog", b =>
                 {
                     b.Navigation("Photos");
+                });
+
+            modelBuilder.Entity("mancs_radar_server.Models.User", b =>
+                {
+                    b.Navigation("Addresses");
                 });
 #pragma warning restore 612, 618
         }
